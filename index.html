@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Brand Called YOU!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,800;1,6..96,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE fashion retail, quiet and confident, the photographs do the talking
+   IDEA an editorial fashion store: oversized wordmark over full-bleed campaign photos, a clean product grid, a bag
+   PICTURE the brand's own Instagram photography, cropped to the garments
+   COLOUR white ground, black ink, the gold of their "You!" logo as the only accent
+   TYPE Bodoni Moda for the wordmark and headlines, Inter light for everything else
+   LAYOUT laptop: wordmark across the top over a full-screen photo slider; phone: same slider, full width, grid of two */
+:root{color-scheme:light;--bg:#fff;--ink:#0a0a0a;--mute:#6b6b6b;--line:#e6e6e6;--gold:#b8923a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.cap{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.serif{font-family:"Bodoni Moda",Georgia,serif}
+.pad{padding-inline:max(3vw,16px)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#intro{position:fixed;inset:0;z-index:200;background:#0a0a0a;display:grid;place-items:center;animation:introOut .6s ease 1.5s forwards;pointer-events:none}
+#intro div{position:relative;width:120px;overflow:hidden}
+#intro img{width:100%;animation:introIn .9s ease both}
+#intro div::after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--gold);box-shadow:0 0 16px 3px rgba(184,146,58,.7);animation:scanY 1.2s ease-in-out .2s both}
+@keyframes introIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes scanY{from{top:0}to{top:100%}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+#cur{position:fixed;left:0;top:0;z-index:150;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;display:none;place-items:center;font:500 10px Inter;letter-spacing:.08em;text-transform:uppercase;color:#fff;transition:width .25s,height .25s,margin .25s,background .25s}
+#cur.big{width:74px;height:74px;margin:-37px 0 0 -37px;background:rgba(10,10,10,.75)}
+@media(pointer:fine){#cur{display:grid}}
+.js .rv{clip-path:inset(0 0 100% 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
+.js .rv.in{clip-path:inset(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><div><img src="img/logo.png" alt=""></div></div><div id="cur" aria-hidden="true"></div>
+
+<style>
+.top{position:fixed;inset:0 0 auto 0;z-index:40;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:16px;padding-top:18px;pointer-events:none;transition:background .3s,color .3s}
+.top>*{pointer-events:auto}
+.top.solid{background:rgba(255,255,255,.94);backdrop-filter:blur(8px);padding-bottom:12px}
+.top.light{color:#fff}
+.mark{display:block;width:clamp(78px,8vw,112px);transition:width .3s}
+.mark img{width:100%;height:auto;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.top.solid .mark{width:58px}
+.top.solid .mark img{box-shadow:none}
+.tr{display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:flex-end;padding-top:6px}
+.menu-b{padding-top:6px;display:flex;align-items:center;gap:10px;min-height:44px}
+.menu-b span{display:block;width:22px;height:1.5px;background:currentColor;box-shadow:0 6px 0 currentColor}
+@media(max-width:640px){.tr .hide{display:none}.tr{gap:12px}}
+</style>
+<header class="top pad light" id="top">
+  <button class="menu-b cap" id="openMenu" aria-label="Open menu"><span></span></button>
+  <a href="#" class="mark" aria-label="A Brand Called YOU! home"><img src="img/logo.png" alt="A Brand Called You! logo"></a>
+  <div class="tr cap"><a class="hide" href="#shop">Shop</a><a class="hide" href="#lookbook">Lookbook</a><a class="hide" href="#bespoke">Bespoke</a><a class="hide" href="#stores">Stores</a><button id="openBag" style="min-height:44px">Bag (<span id="bagN">0</span>)</button></div>
+</header>
+
+<style>
+.drawer{position:fixed;inset:0;z-index:80;display:flex;visibility:hidden}
+.drawer.open{visibility:visible}
+.drawer .scrim{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;transition:opacity .3s}
+.drawer.open .scrim{opacity:1}
+.panel{position:relative;background:#fff;width:min(440px,100%);height:100%;overflow:auto;padding:26px max(3vw,20px);transform:translateX(-100%);transition:transform .35s ease}
+.drawer.right{justify-content:flex-end}.drawer.right .panel{transform:translateX(100%)}
+.drawer.open .panel{transform:none}
+.x{min-height:44px;min-width:44px;font-size:22px}
+.mlist{list-style:none;padding:0;margin:30px 0}
+.mlist a{display:block;font:500 30px/1.5 "Bodoni Moda",serif}
+.mlist a:hover{color:var(--gold)}
+</style>
+<div class="drawer" id="menu"><div class="scrim" data-close></div><nav class="panel" aria-label="Menu">
+  <button class="x" data-close aria-label="Close menu">×</button>
+  <ul class="mlist">
+    <li><a href="#shop" data-close data-f="all">New in</a></li><li><a href="#shop" data-close data-f="sets">Shirt & trouser sets</a></li><li><a href="#shop" data-close data-f="suits">Suits</a></li><li><a href="#shop" data-close data-f="shirts">Shirts</a></li><li><a href="#shop" data-close data-f="knit">Knitwear</a></li><li><a href="#shop" data-close data-f="tees">T-shirts</a></li><li><a href="#lookbook" data-close>Lookbook</a></li><li><a href="#finder" data-close>Style finder</a></li><li><a href="#bespoke" data-close>Bespoke & alterations</a></li><li><a href="#stores" data-close>Stores</a></li>
+  </ul>
+  <p class="cap" style="color:var(--mute)">It will make sense one day.</p>
+</nav></div>
+
+<style>
+.hero{position:relative;height:100svh;min-height:560px;background:#111}
+.slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.slide{overflow:hidden}
+.slide img{width:100%;height:100%;object-fit:cover;animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,transparent 22%,transparent 50%,rgba(0,0,0,.6) 100%);pointer-events:none}
+.cap-b{z-index:2}
+.slide .one{grid-column:1/-1}
+.cap-b{position:absolute;left:max(3vw,16px);bottom:34px;color:#fff;max-width:520px;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.cap-b h2{font:500 clamp(30px,4.4vw,52px)/1.05 "Bodoni Moda",serif;margin:8px 0 14px;letter-spacing:-.02em}
+.cap-b a{border-bottom:1px solid #fff;padding-bottom:2px}
+.dots{position:absolute;right:max(3vw,16px);bottom:38px;display:flex;gap:4px;z-index:3}
+.dots button{width:44px;height:44px;display:grid;place-items:center}
+.dots button{position:relative}
+.dots button::after{content:"";width:30px;height:2px;background:rgba(255,255,255,.35)}
+.dots button::before{content:"";position:absolute;left:7px;top:21px;height:2px;width:0;background:var(--gold)}
+.dots button[aria-current=true]::before{width:30px;animation:fill 6s linear}
+.dots.paused button[aria-current=true]::before{animation:none;background:#fff}
+@keyframes fill{from{width:0}to{width:30px}}
+@media(max-width:700px){.slide{grid-template-columns:minmax(0,1fr)}.slide .half2{display:none}.cap-b{bottom:76px;right:16px}.dots{left:8px;right:auto;bottom:16px}.hero{height:88svh}}
+</style>
+<section class="hero" aria-label="Campaign">
+  <div class="slides" id="slides" tabindex="0">
+    <div class="slide"><img src="img/p6.jpg" alt="Navy pinstripe shirt and trouser set, worn outdoors" style="object-position:50% 20%"><img class="half2" src="img/p5.jpg" alt="Navy pinstripe utility shirt, close up" style="object-position:50% 15%"><div class="cap-b"><span class="cap">New season</span><h2>The stripe set</h2><a class="cap" href="#shop" data-f="sets">Shop sets</a></div></div>
+    <div class="slide"><img src="img/p0.jpg" alt="Royal blue pinstripe set with sandals" style="object-position:50% 25%"><img class="half2" src="img/p2.jpg" alt="Royal blue pinstripe set, seated" style="object-position:50% 20%"><div class="cap-b"><span class="cap">Royal blue</span><h2>Made to be seen</h2><a class="cap" href="#shop" data-f="sets">Discover</a></div></div>
+    <div class="slide"><img src="img/p4.jpg" alt="Sand double-breasted suit" style="object-position:50% 20%"><img class="half2" src="img/p1.jpg" alt="Tailored pinstripe trouser waistband detail" style="object-position:50% 50%"><div class="cap-b"><span class="cap">Bespoke tailoring</span><h2>Cut for one person</h2><a class="cap" href="#bespoke">Book a fitting</a></div></div>
+    <div class="slide"><img src="img/g26.jpg" alt="Burgundy sequin suit" style="object-position:50% 20%"><img class="half2" src="img/g27.jpg" alt="Burgundy suit and matching gown" style="object-position:50% 30%"><div class="cap-b"><span class="cap">Evening</span><h2>Make the entrance</h2><a class="cap" href="#lookbook">View lookbook</a></div></div>
+  </div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<style>
+.cats{display:flex;gap:26px;overflow-x:auto;padding-block:14px;border-bottom:1px solid var(--line);position:sticky;top:var(--hh,84px);background:#fff;z-index:20;scrollbar-width:none}
+.cats>*{flex:none}
+.cats button{white-space:nowrap;min-height:44px;color:var(--mute)}
+.cats button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.cats input{margin-left:auto;border:0;border-bottom:1px solid var(--ink);font:400 16px Inter,sans-serif;min-height:40px;width:180px;flex:none;background:transparent}
+</style>
+<section id="shop">
+  <div class="cats pad cap" id="cats"></div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 8px;padding-block:28px 64px}
+.item{cursor:pointer}
+.ph{position:relative;aspect-ratio:3/4;background:#f3f3f1;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:opacity .45s}
+.ph img+img{opacity:0}
+.item:hover .ph img+img{opacity:1}
+.ph .add{position:absolute;right:8px;bottom:8px;width:40px;height:40px;background:#fff;font-size:20px;display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.item:hover .add,.item:focus-within .add{opacity:1}
+.meta{display:flex;justify-content:space-between;gap:10px;padding:10px 2px 0;font-size:13px}
+.meta span:last-child{color:var(--mute);white-space:nowrap}
+.ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.28),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.item:hover .ph::after{opacity:1}
+.item{transition:transform .3s}
+.tagn{font-size:11px;color:var(--gold);font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px}
+.empty{grid-column:1/-1;padding:60px 0;color:var(--mute)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ph .add{opacity:1}.cats input{width:120px}.meta{flex-direction:column;gap:0}.meta span:last-child{white-space:normal;font-size:12px}}
+</style>
+  <div class="grid pad" id="grid"></div>
+</section>
+
+<style>
+.ed{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:88vh;background:#0a0a0a;color:#fff}
+.ed img{width:100%;height:100%;object-fit:cover}
+.ed .t{padding:clamp(32px,6vw,90px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.ed h2{font:500 clamp(36px,5vw,64px)/1.02 "Bodoni Moda",serif;margin:0;letter-spacing:-.02em}
+.svc{list-style:none;padding:0;margin:6px 0 10px;border-top:1px solid #333}
+.svc li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #333;font-size:16px}
+.svc li span:last-child{color:#999;font-size:13px;text-align:right}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;background:#fff;color:#000;font:500 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.bt.dk{background:#0a0a0a;color:#fff}
+.bt.ln{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+@media(max-width:800px){.ed{grid-template-columns:minmax(0,1fr)}.ed img{height:70vh}}
+</style>
+<section class="ed" id="bespoke">
+  <img src="img/p2.jpg" alt="Royal blue pinstripe set, seated" style="object-position:50% 25%">
+  <div class="t">
+    <span class="cap" style="color:var(--gold)">Bespoke & services</span>
+    <h2>Made for one.<br>Fitted in Pretoria.</h2>
+    <p style="color:#bbb;max-width:34em;margin:0">Walk in for a consultation, choose your cloth, and we measure, cut and fit until it is yours. Or bring us what you already own.</p>
+    <ul class="svc"><li><span>Consultations</span><span>Style, cloth & occasion</span></li><li><span>Bespoke suits</span><span>Measured & cut for you</span></li><li><span>Alterations</span><span>Hems, waists, sleeves</span></li><li><span>Ready-made retail stock</span><span>In store now</span></li><li><span>Premium dry clean</span><span>Pressed & ready</span></li></ul>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="bt" target="_blank" rel="noopener" href="https://wa.me/27796775776?text=Hi%2C%20I%27d%20like%20to%20book%20a%20bespoke%20consultation">Book a fitting</a><a class="bt ln" href="#label">Your name, stitched</a></div>
+  </div>
+</section>
+
+<style>
+.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-block:8px}
+.duo a{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:#f3f3f1}
+.duo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .8s}
+.duo a:hover img{transform:scale(1.03)}
+.duo span{position:absolute;left:16px;bottom:14px;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+@media(max-width:640px){.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="duo pad" aria-label="Collections">
+  <a href="#shop" data-f="knit"><img src="img/p9.jpg" alt="Red YOU! knit cardigan with bow tie on a mannequin"><span class="cap">The YOU! knit</span></a>
+  <a href="#shop" data-f="shirts"><img src="img/p10.jpg" alt="Animal print shirt on a mannequin"><span class="cap">Statement shirts</span></a>
+  <a href="#shop" data-f="tees"><img src="img/p11.jpg" alt="White A Brand Called YOU! tees on a rail"><span class="cap">Signature tees</span></a>
+</section>
+
+
+<style>
+#lookbook{padding-block:clamp(48px,7vw,96px) 24px}
+.lbh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.lbh h2{font:500 clamp(34px,4.6vw,56px)/1.02 "Bodoni Moda",serif;margin:0;letter-spacing:-.02em}
+.lbf{display:flex;gap:22px;flex-wrap:wrap}
+.lbf button{min-height:44px;color:var(--mute)}
+.lbf button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.mas{columns:4 260px;column-gap:8px}
+@media(max-width:640px){.mas{columns:2;column-gap:6px}.mas button{margin-bottom:6px}.mas span{opacity:1;font-size:11px;left:8px;bottom:6px}.lbf{gap:4px 16px}}
+.mas button{display:block;width:100%;margin:0 0 8px;break-inside:avoid;position:relative;overflow:hidden;background:#f3f3f1}
+.mas img{width:100%;height:auto;transition:transform .7s}
+.mas button:hover img{transform:scale(1.03)}
+.mas span{position:absolute;left:12px;bottom:10px;color:#fff;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;text-shadow:0 1px 10px rgba(0,0,0,.6);opacity:0;transition:opacity .25s}
+.mas button:hover span,.mas button:focus-visible span{opacity:1}
+.lb{position:fixed;inset:0;z-index:90;background:#0a0a0a;display:none;grid-template-rows:auto minmax(0,1fr) auto;color:#fff}
+.lb.open{display:grid}
+.lbtop{display:flex;justify-content:space-between;align-items:center;padding:10px max(3vw,16px)}
+.lbtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lbtrack::-webkit-scrollbar{display:none}
+.lbtrack figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:grid;place-items:center;padding:0 max(3vw,16px)}
+.lbtrack img{max-height:calc(100svh - 140px);width:auto;max-width:100%;object-fit:contain}
+.lbnav{display:flex;justify-content:center;gap:10px;padding:12px}
+.lbnav button,.lbtop button{min-width:48px;min-height:48px;border:1px solid #333;color:#fff}
+</style>
+<section id="lookbook" class="pad">
+  <div class="lbh"><div><span class="cap" style="color:var(--mute)">Lookbook</span><h2>Worn by you</h2></div><div class="lbf cap" id="lbf"></div></div>
+  <div class="mas" id="mas"></div>
+  <p style="font-size:12px;color:var(--mute);margin:14px 0 0">Real clients and moments from @abrandcalledyou.</p>
+</section>
+<div class="lb" id="lb" role="dialog" aria-label="Lookbook viewer"><div class="lbtop"><span class="cap" id="lbc"></span><button id="lbx" aria-label="Close viewer">×</button></div><div class="lbtrack" id="lbt" tabindex="0"></div><div class="lbnav"><button id="lbp" aria-label="Previous photo">←</button><button id="lbn" aria-label="Next photo">→</button></div></div>
+
+<style>
+.sf{background:#0a0a0a;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding-block:clamp(56px,8vw,110px);align-items:start}
+.sf h2{font:500 clamp(34px,4.6vw,56px)/1.02 "Bodoni Moda",serif;margin:8px 0 16px;letter-spacing:-.02em}
+.sf .q{margin-top:24px}
+.sf .q p{margin:0 0 10px;color:#aaa;font-size:14px}
+.sf .ch{display:flex;flex-wrap:wrap;gap:8px}
+.sf .ch button{min-height:44px;padding:0 18px;border:1px solid #3a3a3a;font-size:14px;transition:border-color .2s,background .2s}
+.sf .ch button:hover{border-color:var(--gold)}
+.sf .ch button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0a0a0a}
+.res{position:relative;border:1px solid #2a2a2a;padding:18px;background:linear-gradient(160deg,#141414,#0a0a0a);overflow:hidden}
+.res .scan{position:absolute;left:0;right:0;top:0;height:2px;background:var(--gold);box-shadow:0 0 18px 4px rgba(184,146,58,.6);opacity:0;z-index:2}
+.res.go .scan{animation:sweep .9s ease-in-out}
+@keyframes sweep{0%{top:0;opacity:1}100%{top:100%;opacity:0}}
+.res .imgs{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:6px;aspect-ratio:4/3.4}
+.res .imgs img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.res .imgs img:first-child{grid-row:1/3}
+.res .imgs img:only-child{grid-column:1/-1}
+.res h3{font:500 26px/1.15 "Bodoni Moda",serif;margin:16px 0 6px}
+.res p{margin:0 0 16px;color:#aaa}
+.match{font:500 12px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+@media(max-width:800px){.sf{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sf pad" id="finder">
+  <div>
+    <span class="cap" style="color:var(--gold)">Style finder</span>
+    <h2>Find your look in three taps</h2>
+    <p style="color:#aaa;margin:0;max-width:30em">Tell us the occasion, the mood and the fit. We match you to real looks we've made, then you book it straight with the tailor.</p>
+    <div class="q"><p>1. The occasion</p><div class="ch" data-q="occ"></div></div>
+    <div class="q"><p>2. The mood</p><div class="ch" data-q="mood"></div></div>
+    <div class="q"><p>3. The fit</p><div class="ch" data-q="fit"></div></div>
+  </div>
+  <div class="res" id="res" aria-live="polite"><div class="scan"></div><div class="imgs" id="rimgs"></div><div class="match" id="rmatch" style="margin-top:14px"></div><h3 id="rh"></h3><p id="rp"></p><a class="bt" id="rwa" target="_blank" rel="noopener" href="#">Book this look</a></div>
+</section>
+<style>
+.lab{display:grid;place-items:center;padding-block:clamp(56px,9vw,120px);text-align:center;gap:22px}
+.lab h2{font:500 clamp(32px,4.6vw,56px)/1.05 "Bodoni Moda",serif;margin:0;letter-spacing:-.02em}
+.woven{background:#0a0a0a;color:var(--gold);padding:22px 34px;display:inline-flex;flex-direction:column;gap:4px;box-shadow:inset 0 0 0 6px #0a0a0a,inset 0 0 0 7px #4a3a18;min-width:min(420px,90vw)}
+.woven small{font:500 11px Inter;letter-spacing:.2em;text-transform:uppercase;color:#c9b27a}
+.woven b{font:800 clamp(30px,5vw,46px)/1.1 "Bodoni Moda",serif;overflow-wrap:anywhere}
+#nm{border:0;border-bottom:1px solid var(--ink);font:400 16px Inter;text-align:center;min-height:44px;width:min(320px,90vw)}
+</style>
+<section class="lab pad" id="label">
+  <span class="cap" style="color:var(--mute)">A Brand Called YOU!</span>
+  <h2>Every garment carries a name.<br>Make it yours.</h2>
+  <div class="woven" aria-live="polite"><small>A brand called</small><b id="wv">YOU!</b><small>Pretoria · made to measure</small></div>
+  <label for="nm" class="cap" style="color:var(--mute)">Type your name</label><input id="nm" maxlength="16" autocomplete="off" placeholder="Your name">
+</section>
+
+<style>
+.stores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.store{padding:36px max(2vw,16px) 44px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.store:last-child{border-right:0}
+.store h3{font:500 28px/1.1 "Bodoni Moda",serif;margin:0 0 6px}
+.store p{margin:0;color:var(--mute)}
+.store a{margin-top:14px;text-decoration:underline;text-underline-offset:4px;font-size:13px}
+@media(max-width:800px){.stores{grid-template-columns:minmax(0,1fr)}.store{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<section id="stores">
+  <div class="pad" style="padding-block:56px 26px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap"><h2 class="serif" style="font-weight:500;font-size:clamp(34px,4.6vw,56px);line-height:1.02;margin:0;letter-spacing:-.02em">Stores</h2><span class="cap" style="color:var(--mute)">WhatsApp 079 677 5776</span></div>
+  <div class="stores">
+    <div class="store"><span class="tagn">Now open</span><h3>Sunnypark Mall</h3><p>Sunnyside, Pretoria</p><p>Mon to Sat · 09:00 to 17:00</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sunnypark+Mall+Pretoria">Directions</a></div>
+    <div class="store"><h3>Pretoria Design Factory</h3><p>555 Hamilton Centre, Arcadia, Pretoria</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hamilton+Centre+Arcadia+Pretoria">Directions</a></div>
+    <div class="store"><h3>Khoroni Hotel</h3><p>Thohoyandou, Limpopo</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Khoroni+Hotel+Thohoyandou">Directions</a></div>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding-block:44px 30px;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:26px}
+footer h4{font:500 12px Inter;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+footer ul{list-style:none;padding:0;margin:0;color:var(--mute);display:grid;gap:6px}
+.fm{font:800 54px/.9 "Bodoni Moda",serif;letter-spacing:-.04em}
+.fm i{font-style:normal;color:var(--gold)}
+.fine{grid-column:1/-1;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:800px){footer{grid-template-columns:repeat(2,minmax(0,1fr))}footer>div:first-child{grid-column:1/-1}}
+</style>
+<footer class="pad">
+  <div><img src="img/logo.png" alt="A Brand Called You! logo" style="width:96px;margin-bottom:12px"><p style="color:var(--mute);max-width:26em">Retail and bespoke menswear from Pretoria. It will make sense one day.</p></div>
+  <div><h4>Shop</h4><ul><li><a href="#shop" data-f="sets">Sets</a></li><li><a href="#shop" data-f="suits">Suits</a></li><li><a href="#shop" data-f="shirts">Shirts</a></li><li><a href="#shop" data-f="tees">T-shirts</a></li></ul></div>
+  <div><h4>Services</h4><ul><li><a href="#bespoke">Bespoke suits</a></li><li><a href="#bespoke">Alterations</a></li><li><a href="#bespoke">Dry clean</a></li><li><a href="#stores">Stores</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li>079 677 5776</li><li style="overflow-wrap:anywhere">info@abrandcalledyou.co.za</li><li><a href="https://www.instagram.com/abrandcalledyou/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+  <div class="fine"><span>© A Brand Called YOU!</span><span>Concept site by Hack IT Solutions. Photography from @abrandcalledyou; prices and sizes to be confirmed by the store.</span></div>
+</footer>
+
+<style>
+.qv .panel{width:min(980px,100%);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;padding:0}
+.qv .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#f3f3f1;height:100%;min-height:420px}
+.qv .gal img{flex:0 0 100%;scroll-snap-align:start;object-fit:cover;object-position:50% 20%;height:100%;width:100%}
+.qv .info{padding:28px 26px 28px 0;display:flex;flex-direction:column;gap:14px}
+.qv h3{font:500 28px/1.1 "Bodoni Moda",serif;margin:0}
+.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.sizes button{min-height:44px;border:1px solid var(--line);font-size:13px}
+.sizes button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.bagrow{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.bagrow img{width:72px;height:96px;object-fit:cover}
+@media(max-width:760px){.qv .panel{grid-template-columns:minmax(0,1fr);overflow:auto}.qv .gal{height:55vh;min-height:0}.qv .info{padding:0 20px 28px}}
+</style>
+<div class="drawer right qv" id="qv"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-label="Product">
+  <div class="gal" id="qgal"></div>
+  <div class="info"><button class="x" data-close aria-label="Close" style="align-self:flex-end">×</button><span class="tagn" id="qtag"></span><h3 id="qn"></h3><p id="qd" style="margin:0;color:var(--mute)"></p><p class="cap" id="qc"></p><div class="sizes" id="qs"></div><button class="bt dk" id="qadd">Add to bag</button><a class="bt ln" id="qwa" target="_blank" rel="noopener" href="#">Ask on WhatsApp</a><p style="font-size:12px;color:var(--mute);margin:0">Price confirmed in store or on WhatsApp. Choose "Made to measure" for a bespoke fitting.</p></div>
+</div></div>
+
+<div class="drawer right" id="bag"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-label="Bag">
+  <div style="display:flex;justify-content:space-between;align-items:center"><span class="cap">Bag</span><button class="x" data-close aria-label="Close bag">×</button></div>
+  <div id="bagList"></div>
+  <a class="bt dk" id="bagGo" target="_blank" rel="noopener" href="#" style="width:100%;margin-top:22px">Order on WhatsApp</a>
+  <p style="font-size:12px;color:var(--mute)">Your bag is sent to the store as a WhatsApp message. They confirm price, size and collection or delivery.</p>
+</div></div>
+
+<script>
+{
+const P=[
+ {id:'royal-set',n:'Pinstripe shirt & trouser set',c:'Royal blue',cat:'sets',img:['p0','p1','p2'],t:'New',d:'Two-piece set in fine pinstripe. Button-through shirt with flap pockets, tailored trouser with side adjusters.'},
+ {id:'navy-set',n:'Pinstripe utility set',c:'Navy',cat:'sets',img:['p6','p5'],t:'New',d:'Utility shirt with patch pockets and metal buttons, matching straight trouser.'},
+ {id:'ds-suit',n:'Double-breasted suit',c:'Sand',cat:'suits',img:['p4'],t:'Bespoke',d:'Six-button double-breasted jacket with peak lapels and matching trouser. Made to measure.'},
+ {id:'utility-shirt',n:'Pinstripe utility shirt',c:'Navy',cat:'shirts',img:['p7','p5'],t:'',d:'Four patch pockets, gold-tone buttons, a sharp collar. Pairs with the matching trouser.'},
+ {id:'you-knit',n:'YOU! knit cardigan',c:'Red',cat:'knit',img:['p9'],t:'Signature',d:'Chunky knit cardigan with the YOU! motif all over. Shown with white shirt and bow tie.'},
+ {id:'animal-shirt',n:'Animal print shirt',c:'Caramel / black',cat:'shirts',img:['p10'],t:'',d:'Fluid statement shirt in a bold animal print. Regular collar, long sleeve.'},
+ {id:'sig-tee',n:'Signature logo tee',c:'White',cat:'tees',img:['p11'],t:'',d:'Heavy cotton tee with A Brand Called YOU! script across the chest.'},
+ {id:'royal-trouser',n:'Tailored pinstripe trouser',c:'Royal blue',cat:'sets',img:['p1','p2'],t:'',d:'Flat-front trouser with button side adjusters and a clean break.'}
+];
+const CATS=[['all','New in'],['sets','Sets'],['suits','Suits'],['shirts','Shirts'],['knit','Knitwear'],['tees','T-shirts']];
+const SIZES=['S','M','L','XL','XXL','Made to measure'];
+const WA='https://wa.me/27796775776?text=';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let filt='all',q='',bag=[],cur=null,size='M';
+try{bag=JSON.parse(localStorage.getItem('abcy-bag')||'[]')}catch(e){}
+/* header */
+const top=$('#top'),hero=document.querySelector('.hero');
+const hdr=()=>{const y=scrollY>30;top.classList.toggle('solid',y);top.classList.toggle('light',!y)};
+addEventListener('scroll',hdr,{passive:true});hdr();
+/* drawers */
+const open=id=>{document.getElementById(id).classList.add('open');document.body.style.overflow='hidden'};
+const close=()=>{document.querySelectorAll('.drawer.open').forEach(d=>d.classList.remove('open'));document.body.style.overflow=''};
+document.querySelectorAll('.drawer').forEach(d=>d.addEventListener('click',e=>{if(e.target.closest('[data-close]'))close()}));
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#openMenu').onclick=()=>open('menu');$('#openBag').onclick=()=>{renderBag();open('bag')};
+/* slider */
+const sl=$('#slides'),n=sl.children.length;
+$('#dots').innerHTML=[...Array(n)].map((_,i)=>`<button aria-label="Slide ${i+1}"></button>`).join('');
+const dots=[...$('#dots').children];
+const go=i=>sl.scrollTo({left:((i+n)%n)*sl.clientWidth,behavior:'smooth'});
+dots.forEach((b,i)=>b.onclick=()=>{go(i);stop()});
+const idx=()=>Math.round(sl.scrollLeft/sl.clientWidth);
+sl.addEventListener('scroll',()=>dots.forEach((b,i)=>b.setAttribute('aria-current',i===idx())),{passive:true});
+dots[0].setAttribute('aria-current','true');
+sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(idx()+1);stop()}if(e.key==='ArrowLeft'){go(idx()-1);stop()}});
+let tm=matchMedia('(prefers-reduced-motion:reduce)').matches?null:setInterval(()=>go(idx()+1),6000);if(!tm)$('#dots').classList.add('paused');
+const stop=()=>{clearInterval(tm);tm=null;$('#dots').classList.add('paused')};sl.addEventListener('pointerdown',stop);
+/* categories + grid */
+$('#cats').innerHTML=CATS.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')+`<input id="q" type="search" placeholder="Search" aria-label="Search products">`;
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b){filt=b.dataset.c;render()}});
+$('#q').addEventListener('input',e=>{q=e.target.value.toLowerCase();render()});
+function render(){
+  document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===filt));
+  const list=P.filter(p=>(filt==='all'||p.cat===filt)&&(p.n+' '+p.c).toLowerCase().includes(q));
+  $('#grid').innerHTML=list.length?list.map(p=>`<article class="item" data-id="${p.id}" tabindex="0"><div class="ph"><img src="img/${p.img[0]}.jpg" alt="${esc(p.n)}" loading="lazy">${p.img[1]?`<img src="img/${p.img[1]}.jpg" alt="" loading="lazy">`:''}<button class="add" aria-label="Quick add ${esc(p.n)}">+</button></div>${p.t?`<div class="tagn">${p.t}</div>`:''}<div class="meta"><span>${esc(p.n)}</span><span>${esc(p.c)}</span></div></article>`).join(''):`<p class="empty">Nothing matches "${esc(q)}". Try another word, or ask us on WhatsApp.</p>`;
+}
+$('#grid').addEventListener('click',e=>{const it=e.target.closest('.item');if(it)quick(it.dataset.id)});
+$('#grid').addEventListener('keydown',e=>{const it=e.target.closest('.item');if(it&&e.key==='Enter')quick(it.dataset.id)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-f]');if(a){filt=a.dataset.f;render()}});
+/* quick view */
+function quick(id){cur=P.find(p=>p.id===id);size='M';
+  $('#qgal').innerHTML=cur.img.map(i=>`<img src="img/${i}.jpg" alt="${esc(cur.n)}">`).join('');
+  $('#qtag').textContent=cur.t;$('#qn').textContent=cur.n;$('#qd').textContent=cur.d;$('#qc').textContent='Colour: '+cur.c;sizes();open('qv')}
+function sizes(){$('#qs').innerHTML=SIZES.map(s=>`<button aria-pressed="${s===size}" data-s="${s}" ${s.length>3?'style="grid-column:span 3"':''}>${s}</button>`).join('');
+  $('#qwa').href=WA+encodeURIComponent(`Hi A Brand Called YOU! Is the ${cur.n} (${cur.c}) available in size ${size}? What's the price?`)}
+$('#qs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){size=b.dataset.s;sizes()}});
+$('#qadd').onclick=()=>{bag.push({id:cur.id,s:size});save();close();renderBag();open('bag')};
+/* bag */
+function save(){try{localStorage.setItem('abcy-bag',JSON.stringify(bag))}catch(e){}$('#bagN').textContent=bag.length}
+function renderBag(){
+  $('#bagList').innerHTML=bag.length?bag.map((b,i)=>{const p=P.find(x=>x.id===b.id);return p?`<div class="bagrow"><img src="img/${p.img[0]}.jpg" alt=""><div><div>${esc(p.n)}</div><div style="color:var(--mute)">${esc(p.c)} · ${esc(b.s)}</div></div><button class="x" data-rm="${i}" aria-label="Remove">×</button></div>`:''}).join(''):'<p style="color:var(--mute);padding:40px 0">Your bag is empty.</p>';
+  const who=$('#nm').value.trim();
+  const lines=bag.map(b=>{const p=P.find(x=>x.id===b.id);return p?`- ${p.n} (${p.c}), size ${b.s}`:''}).join('\n');
+  $('#bagGo').href=WA+encodeURIComponent(`Hi A Brand Called YOU!${who?' This is '+who+'.':''} I'd like to order:\n${lines}\nPlease confirm price and availability.`);
+  $('#bagGo').style.display=bag.length?'':'none';
+}
+$('#bagList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){bag.splice(+b.dataset.rm,1);save();renderBag()}});
+/* woven label */
+const nm=$('#nm'),wv=$('#wv');
+try{nm.value=localStorage.getItem('abcy-name')||''}catch(e){}
+const lab=()=>{wv.textContent=(nm.value.trim()||'YOU!').toUpperCase()};
+nm.addEventListener('input',()=>{try{localStorage.setItem('abcy-name',nm.value)}catch(e){}lab()});
+
+/* lookbook */
+const G=[[26,'evening','Burgundy sequin suit'],[17,'weddings','Navy wedding pair'],[14,'traditional','Heritage couple'],[18,'evening','White dinner jacket'],[34,'weddings','White tuxedo, wedding day'],[31,'traditional','Sand set with heritage sash'],[13,'everyday','Sage green set'],[19,'evening','Black tuxedo'],[37,'traditional','Burgundy heritage pair'],[25,'evening','Navy double-breasted'],[20,'weddings','Groom in black'],[11,'everyday','Sage shirt, white trouser'],[27,'evening','Burgundy his & hers'],[16,'traditional','Royal blue celebration'],[29,'evening','Embroidered tuxedo'],[36,'weddings','The toast'],[24,'evening','Navy suit, gold buttons'],[33,'traditional','Traditional wedding'],[28,'evening','Burgundy on the balcony'],[10,'everyday','In the store']];
+const GC=[['all','All'],['weddings','Weddings'],['evening','Evening'],['traditional','Traditional'],['everyday','Everyday']];
+let gf='all',gl=[];
+$('#lbf').innerHTML=GC.map(([k,t])=>`<button data-g="${k}">${t}</button>`).join('');
+function gal(){document.querySelectorAll('#lbf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===gf));gl=G.filter(g=>gf==='all'||g[1]===gf);
+  $('#mas').innerHTML=gl.map((g,i)=>`<button data-i="${i}" aria-label="Open ${esc(g[2])}"><img src="img/g${g[0]}.jpg" alt="${esc(g[2])}" loading="lazy"><span>${esc(g[2])}</span></button>`).join('');
+  $('#lbt').innerHTML=gl.map(g=>`<figure><img src="img/g${g[0]}.jpg" alt="${esc(g[2])}" loading="lazy"></figure>`).join('')}
+$('#lbf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){gf=b.dataset.g;gal()}});
+const lb=$('#lb'),lt=$('#lbt');let gi=0;
+const lbGo=i=>{gi=(i+gl.length)%gl.length;lt.scrollTo({left:gi*lt.clientWidth,behavior:'smooth'});$('#lbc').textContent=`${gl[gi][2]} · ${gi+1} / ${gl.length}`};
+$('#mas').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;lb.classList.add('open');document.body.style.overflow='hidden';gi=+b.dataset.i;requestAnimationFrame(()=>{lt.scrollTo({left:gi*lt.clientWidth});$('#lbc').textContent=`${gl[gi][2]} · ${gi+1} / ${gl.length}`;lt.focus()})});
+const lbClose=()=>{lb.classList.remove('open');document.body.style.overflow=''};
+$('#lbx').onclick=lbClose;$('#lbp').onclick=()=>lbGo(gi-1);$('#lbn').onclick=()=>lbGo(gi+1);
+lt.addEventListener('scroll',()=>{const i=Math.round(lt.scrollLeft/lt.clientWidth);if(i!==gi&&gl[i]){gi=i;$('#lbc').textContent=`${gl[gi][2]} · ${gi+1} / ${gl.length}`}},{passive:true});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='ArrowRight')lbGo(gi+1);if(e.key==='ArrowLeft')lbGo(gi-1);if(e.key==='Escape')lbClose()});
+gal();
+
+/* futuristic layer */
+document.documentElement.classList.add('js');
+const setHH=()=>document.documentElement.style.setProperty('--hh',top.offsetHeight+'px');
+addEventListener('scroll',setHH,{passive:true});addEventListener('resize',setHH);setTimeout(setHH,400);
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!rm&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  const watch=()=>document.querySelectorAll('.ph,.duo a,.mas button,.ed img,.res .imgs').forEach(el=>{if(!el.classList.contains('rv')){el.classList.add('rv');io.observe(el)}});watch();new MutationObserver(watch).observe(document.body,{childList:true,subtree:true})}
+const curEl=$('#cur');
+if(matchMedia('(pointer:fine)').matches&&!rm){addEventListener('pointermove',e=>{curEl.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;const t=e.target.closest('.item,.mas button,.duo a');curEl.classList.toggle('big',!!t);curEl.textContent=t?'View':''},{passive:true});
+  $('#grid').addEventListener('pointermove',e=>{const it=e.target.closest('.item');if(!it)return;const r=it.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;it.style.transform=`perspective(900px) rotateY(${(x-.5)*8}deg) rotateX(${(.5-y)*8}deg)`;const ph=it.querySelector('.ph');ph.style.setProperty('--gx',x*100+'%');ph.style.setProperty('--gy',y*100+'%')});
+  $('#grid').addEventListener('pointerout',e=>{const it=e.target.closest('.item');if(it&&!it.contains(e.relatedTarget))it.style.transform=''})}
+/* style finder */
+const MOOD={26:'bold',17:'classic',14:'earthy',18:'bold',34:'classic',31:'earthy',13:'earthy',19:'classic',37:'bold',25:'classic',20:'classic',11:'earthy',27:'bold',16:'bold',29:'bold',36:'classic',24:'classic',33:'earthy',28:'bold',10:'earthy'};
+const FQ={occ:[['weddings','Wedding'],['evening','Evening / matric'],['traditional','Traditional'],['everyday','Everyday']],mood:[['bold','Bold'],['classic','Classic'],['earthy','Earthy']],fit:[['slim','Slim'],['classic','Classic'],['relaxed','Relaxed']]};
+const FS={occ:'evening',mood:'bold',fit:'slim'};
+document.querySelectorAll('.sf .ch').forEach(box=>{const k=box.dataset.q;box.innerHTML=FQ[k].map(([v,t])=>`<button data-v="${v}">${t}</button>`).join('');box.addEventListener('click',e=>{const b=e.target.closest('button');if(b){FS[k]=b.dataset.v;finder(true)}})});
+const lab2=(k,v)=>FQ[k].find(x=>x[0]===v)[1];
+function finder(anim){
+  document.querySelectorAll('.sf .ch').forEach(box=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===FS[box.dataset.q])));
+  let m=G.filter(g=>g[1]===FS.occ&&MOOD[g[0]]===FS.mood),exact=m.length>0;if(!exact)m=G.filter(g=>g[1]===FS.occ);m=m.slice(0,3);
+  $('#rimgs').innerHTML=m.map(g=>`<img src="img/g${g[0]}.jpg" alt="${esc(g[2])}">`).join('');
+  $('#rmatch').textContent=exact?`${m.length} matching look${m.length>1?'s':''}`:'Closest looks for this occasion';
+  $('#rh').textContent=`${lab2('mood',FS.mood)} ${lab2('occ',FS.occ).toLowerCase()}, ${lab2('fit',FS.fit).toLowerCase()} fit`;
+  $('#rp').textContent=`Starting point: ${m[0]?m[0][2].toLowerCase():'a custom look'}. Bring the idea to a fitting and we cut it to your measurements.`;
+  const who=nm.value.trim();
+  $('#rwa').href=WA+encodeURIComponent(`Hi A Brand Called YOU!${who?' This is '+who+'.':''} I used your style finder: ${lab2('occ',FS.occ)}, ${lab2('mood',FS.mood)} mood, ${lab2('fit',FS.fit)} fit. I like the "${m[0]?m[0][2]:'custom'}" look. Can I book a fitting?`);
+  if(anim){const r=$('#res');r.classList.remove('go');void r.offsetWidth;r.classList.add('go')}
+}
+finder(false);
+lab();render();save();
+}
+</script>
+</body>
+</html>
