@@ -1,0 +1,1338 @@
+/*
+ * style.css
+ * A Brand Called YOU! website
+ *
+ * Colours live in the variables at the top (:root). Change --gold to restyle
+ * every gold accent at once. Each part of the page has its own section below,
+ * in the same order it appears on the page.
+ */
+
+/* ==================== Base: colours, fonts, opening animation, cursor ==================== */
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --ink: #0a0a0a;
+  --mute: #6b6b6b;
+  --line: #e6e6e6;
+  --gold: #b8923a;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 66px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    300 15px/1.6 Inter,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+.cap {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.serif {
+  font-family: "Bodoni Moda", Georgia, serif;
+}
+.pad {
+  padding-inline: max(3vw, 16px);
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #0a0a0a;
+  display: grid;
+  place-items: center;
+  animation: introOut 0.6s ease 1.5s forwards;
+  pointer-events: none;
+}
+#intro div {
+  position: relative;
+  width: 120px;
+  overflow: hidden;
+}
+#intro img {
+  width: 100%;
+  animation: introIn 0.9s ease both;
+}
+#intro div::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gold);
+  box-shadow: 0 0 16px 3px rgba(184, 146, 58, 0.7);
+  animation: scanY 1.2s ease-in-out 0.2s both;
+}
+@keyframes introIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes scanY {
+  from {
+    top: 0;
+  }
+  to {
+    top: 100%;
+  }
+}
+@keyframes introOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+#cur {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 150;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  display: none;
+  place-items: center;
+  font: 500 10px Inter;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  transition:
+    width 0.25s,
+    height 0.25s,
+    margin 0.25s,
+    background 0.25s;
+}
+#cur.big {
+  width: 74px;
+  height: 74px;
+  margin: -37px 0 0 -37px;
+  background: rgba(10, 10, 10, 0.75);
+}
+@media (pointer: fine) {
+  #cur {
+    display: grid;
+  }
+}
+.js .rv {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.js .rv.in {
+  clip-path: inset(0 0 0 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==================== Header ==================== */
+.top {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 16px;
+  padding-top: 18px;
+  pointer-events: none;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.top > * {
+  pointer-events: auto;
+}
+.top.solid {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  padding-bottom: 12px;
+}
+.top.light {
+  color: #fff;
+}
+.mark {
+  display: block;
+  width: clamp(78px, 8vw, 112px);
+  transition: width 0.3s;
+}
+.mark img {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+.top.solid .mark {
+  width: 58px;
+}
+.top.solid .mark img {
+  box-shadow: none;
+}
+.tr {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  padding-top: 6px;
+}
+.menu-b {
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.menu-b span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: currentColor;
+  box-shadow: 0 6px 0 currentColor;
+}
+@media (max-width: 640px) {
+  .tr .hide {
+    display: none;
+  }
+  .tr {
+    gap: 12px;
+  }
+}
+
+/* ==================== Side drawers (menu, bag, quick view) ==================== */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  visibility: hidden;
+}
+.drawer.open {
+  visibility: visible;
+}
+.drawer .scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.drawer.open .scrim {
+  opacity: 1;
+}
+.panel {
+  position: relative;
+  background: #fff;
+  width: min(440px, 100%);
+  height: 100%;
+  overflow: auto;
+  padding: 26px max(3vw, 20px);
+  transform: translateX(-100%);
+  transition: transform 0.35s ease;
+}
+.drawer.right {
+  justify-content: flex-end;
+}
+.drawer.right .panel {
+  transform: translateX(100%);
+}
+.drawer.open .panel {
+  transform: none;
+}
+.x {
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 22px;
+}
+.mlist {
+  list-style: none;
+  padding: 0;
+  margin: 30px 0;
+}
+.mlist a {
+  display: block;
+  font:
+    500 30px/1.5 "Bodoni Moda",
+    serif;
+}
+.mlist a:hover {
+  color: var(--gold);
+}
+
+/* ==================== Opening slideshow ==================== */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  background: #111;
+}
+.slides {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.slides::-webkit-scrollbar {
+  display: none;
+}
+.slide {
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.slide {
+  overflow: hidden;
+}
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: kb 14s ease-in-out infinite alternate;
+}
+@keyframes kb {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.35) 0,
+    transparent 22%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  pointer-events: none;
+}
+.cap-b {
+  z-index: 2;
+}
+.slide .one {
+  grid-column: 1/-1;
+}
+.cap-b {
+  position: absolute;
+  left: max(3vw, 16px);
+  bottom: 34px;
+  color: #fff;
+  max-width: 520px;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.35);
+}
+.cap-b h2 {
+  font:
+    500 clamp(30px, 4.4vw, 52px) / 1.05 "Bodoni Moda",
+    serif;
+  margin: 8px 0 14px;
+  letter-spacing: -0.02em;
+}
+.cap-b a {
+  border-bottom: 1px solid #fff;
+  padding-bottom: 2px;
+}
+.dots {
+  position: absolute;
+  right: max(3vw, 16px);
+  bottom: 38px;
+  display: flex;
+  gap: 4px;
+  z-index: 3;
+}
+.dots button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.dots button {
+  position: relative;
+}
+.dots button::after {
+  content: "";
+  width: 30px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.35);
+}
+.dots button::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 21px;
+  height: 2px;
+  width: 0;
+  background: var(--gold);
+}
+.dots button[aria-current="true"]::before {
+  width: 30px;
+  animation: fill 6s linear;
+}
+.dots.paused button[aria-current="true"]::before {
+  animation: none;
+  background: #fff;
+}
+@keyframes fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: 30px;
+  }
+}
+@media (max-width: 700px) {
+  .slide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .slide .half2 {
+    display: none;
+  }
+  .cap-b {
+    bottom: 76px;
+    right: 16px;
+  }
+  .dots {
+    left: 8px;
+    right: auto;
+    bottom: 16px;
+  }
+  .hero {
+    height: 88svh;
+  }
+}
+
+/* ==================== Category tabs and search ==================== */
+.cats {
+  display: flex;
+  gap: 26px;
+  overflow-x: auto;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: var(--hh, 84px);
+  background: #fff;
+  z-index: 20;
+  scrollbar-width: none;
+}
+.cats > * {
+  flex: none;
+}
+.cats button {
+  white-space: nowrap;
+  min-height: 44px;
+  color: var(--mute);
+}
+.cats button[aria-pressed="true"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.cats input {
+  margin-left: auto;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  font:
+    400 16px Inter,
+    sans-serif;
+  min-height: 40px;
+  width: 180px;
+  flex: none;
+  background: transparent;
+}
+
+/* ==================== Product grid ==================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 8px;
+  padding-block: 28px 64px;
+}
+.item {
+  cursor: pointer;
+}
+.ph {
+  position: relative;
+  aspect-ratio: 3/4;
+  background: #f3f3f1;
+  overflow: hidden;
+}
+.ph img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  transition: opacity 0.45s;
+}
+.ph img + img {
+  opacity: 0;
+}
+.item:hover .ph img + img {
+  opacity: 1;
+}
+.ph .add {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  font-size: 20px;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.item:hover .add,
+.item:focus-within .add {
+  opacity: 1;
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 2px 0;
+  font-size: 13px;
+}
+.meta span:last-child {
+  color: var(--mute);
+  white-space: nowrap;
+}
+.ph::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 0%),
+    rgba(255, 255, 255, 0.28),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.item:hover .ph::after {
+  opacity: 1;
+}
+.item {
+  transition: transform 0.3s;
+}
+.tagn {
+  font-size: 11px;
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px;
+}
+.empty {
+  grid-column: 1/-1;
+  padding: 60px 0;
+  color: var(--mute);
+}
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ph .add {
+    opacity: 1;
+  }
+  .cats input {
+    width: 120px;
+  }
+  .meta {
+    flex-direction: column;
+    gap: 0;
+  }
+  .meta span:last-child {
+    white-space: normal;
+    font-size: 12px;
+  }
+}
+
+/* ==================== Bespoke & services section ==================== */
+.ed {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  min-height: 88vh;
+  background: #0a0a0a;
+  color: #fff;
+}
+.ed img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ed .t {
+  padding: clamp(32px, 6vw, 90px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+.ed h2 {
+  font:
+    500 clamp(36px, 5vw, 64px) / 1.02 "Bodoni Moda",
+    serif;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.svc {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 10px;
+  border-top: 1px solid #333;
+}
+.svc li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #333;
+  font-size: 16px;
+}
+.svc li span:last-child {
+  color: #999;
+  font-size: 13px;
+  text-align: right;
+}
+.bt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  background: #fff;
+  color: #000;
+  font:
+    500 12px Inter,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bt.dk {
+  background: #0a0a0a;
+  color: #fff;
+}
+.bt.ln {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+@media (max-width: 800px) {
+  .ed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ed img {
+    height: 70vh;
+  }
+}
+
+/* ==================== Collection tiles ==================== */
+.duo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-block: 8px;
+}
+.duo a {
+  position: relative;
+  display: block;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: #f3f3f1;
+}
+.duo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  transition: transform 0.8s;
+}
+.duo a:hover img {
+  transform: scale(1.03);
+}
+.duo span {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  color: #fff;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+}
+@media (max-width: 640px) {
+  .duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==================== Lookbook gallery and full-screen viewer ==================== */
+#lookbook {
+  padding-block: clamp(48px, 7vw, 96px) 24px;
+}
+.lbh {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.lbh h2 {
+  font:
+    500 clamp(34px, 4.6vw, 56px) / 1.02 "Bodoni Moda",
+    serif;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.lbf {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.lbf button {
+  min-height: 44px;
+  color: var(--mute);
+}
+.lbf button[aria-pressed="true"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.mas {
+  columns: 4 260px;
+  column-gap: 8px;
+}
+@media (max-width: 640px) {
+  .mas {
+    columns: 2;
+    column-gap: 6px;
+  }
+  .mas button {
+    margin-bottom: 6px;
+  }
+  .mas span {
+    opacity: 1;
+    font-size: 11px;
+    left: 8px;
+    bottom: 6px;
+  }
+  .lbf {
+    gap: 4px 16px;
+  }
+}
+.mas button {
+  display: block;
+  width: 100%;
+  margin: 0 0 8px;
+  break-inside: avoid;
+  position: relative;
+  overflow: hidden;
+  background: #f3f3f1;
+}
+.mas img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.7s;
+}
+.mas button:hover img {
+  transform: scale(1.03);
+}
+.mas span {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.mas button:hover span,
+.mas button:focus-visible span {
+  opacity: 1;
+}
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #0a0a0a;
+  display: none;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  color: #fff;
+}
+.lb.open {
+  display: grid;
+}
+.lbtop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px max(3vw, 16px);
+}
+.lbtrack {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.lbtrack::-webkit-scrollbar {
+  display: none;
+}
+.lbtrack figure {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: center;
+  display: grid;
+  place-items: center;
+  padding: 0 max(3vw, 16px);
+}
+.lbtrack img {
+  max-height: calc(100svh - 140px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+.lbnav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+}
+.lbnav button,
+.lbtop button {
+  min-width: 48px;
+  min-height: 48px;
+  border: 1px solid #333;
+  color: #fff;
+}
+
+/* ==================== Style finder ==================== */
+.sf {
+  background: #0a0a0a;
+  color: #fff;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  padding-block: clamp(56px, 8vw, 110px);
+  align-items: start;
+}
+.sf h2 {
+  font:
+    500 clamp(34px, 4.6vw, 56px) / 1.02 "Bodoni Moda",
+    serif;
+  margin: 8px 0 16px;
+  letter-spacing: -0.02em;
+}
+.sf .q {
+  margin-top: 24px;
+}
+.sf .q p {
+  margin: 0 0 10px;
+  color: #aaa;
+  font-size: 14px;
+}
+.sf .ch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sf .ch button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #3a3a3a;
+  font-size: 14px;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.sf .ch button:hover {
+  border-color: var(--gold);
+}
+.sf .ch button[aria-pressed="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0a0a0a;
+}
+.res {
+  position: relative;
+  border: 1px solid #2a2a2a;
+  padding: 18px;
+  background: linear-gradient(160deg, #141414, #0a0a0a);
+  overflow: hidden;
+}
+.res .scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--gold);
+  box-shadow: 0 0 18px 4px rgba(184, 146, 58, 0.6);
+  opacity: 0;
+  z-index: 2;
+}
+.res.go .scan {
+  animation: sweep 0.9s ease-in-out;
+}
+@keyframes sweep {
+  0% {
+    top: 0;
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+.res .imgs {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 6px;
+  aspect-ratio: 4/3.4;
+}
+.res .imgs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.res .imgs img:first-child {
+  grid-row: 1/3;
+}
+.res .imgs img:only-child {
+  grid-column: 1/-1;
+}
+.res h3 {
+  font:
+    500 26px/1.15 "Bodoni Moda",
+    serif;
+  margin: 16px 0 6px;
+}
+.res p {
+  margin: 0 0 16px;
+  color: #aaa;
+}
+.match {
+  font: 500 12px Inter;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+@media (max-width: 800px) {
+  .sf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==================== "Type your name" woven label ==================== */
+.lab {
+  display: grid;
+  place-items: center;
+  padding-block: clamp(56px, 9vw, 120px);
+  text-align: center;
+  gap: 22px;
+}
+.lab h2 {
+  font:
+    500 clamp(32px, 4.6vw, 56px) / 1.05 "Bodoni Moda",
+    serif;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.woven {
+  background: #0a0a0a;
+  color: var(--gold);
+  padding: 22px 34px;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow:
+    inset 0 0 0 6px #0a0a0a,
+    inset 0 0 0 7px #4a3a18;
+  min-width: min(420px, 90vw);
+}
+.woven small {
+  font: 500 11px Inter;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #c9b27a;
+}
+.woven b {
+  font:
+    800 clamp(30px, 5vw, 46px) / 1.1 "Bodoni Moda",
+    serif;
+  overflow-wrap: anywhere;
+}
+#nm {
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  font: 400 16px Inter;
+  text-align: center;
+  min-height: 44px;
+  width: min(320px, 90vw);
+}
+
+/* ==================== Stores ==================== */
+.stores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+.store {
+  padding: 36px max(2vw, 16px) 44px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.store:last-child {
+  border-right: 0;
+}
+.store h3 {
+  font:
+    500 28px/1.1 "Bodoni Moda",
+    serif;
+  margin: 0 0 6px;
+}
+.store p {
+  margin: 0;
+  color: var(--mute);
+}
+.store a {
+  margin-top: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 13px;
+}
+@media (max-width: 800px) {
+  .stores {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .store {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+/* ==================== Footer ==================== */
+footer {
+  border-top: 1px solid var(--line);
+  padding-block: 44px 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+footer h4 {
+  font: 500 12px Inter;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: var(--mute);
+  display: grid;
+  gap: 6px;
+}
+.fm {
+  font:
+    800 54px/0.9 "Bodoni Moda",
+    serif;
+  letter-spacing: -0.04em;
+}
+.fm i {
+  font-style: normal;
+  color: var(--gold);
+}
+.fine {
+  grid-column: 1/-1;
+  font-size: 12px;
+  color: var(--mute);
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+@media (max-width: 800px) {
+  footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  footer > div:first-child {
+    grid-column: 1/-1;
+  }
+}
+
+/* ==================== Product quick view, 3D viewer and bag ==================== */
+.qv .panel {
+  width: min(980px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 28px;
+  padding: 0;
+}
+.media {
+  position: relative;
+  min-height: 420px;
+  height: 100%;
+}
+.qv .gal {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  background: #f3f3f1;
+  height: 100%;
+  min-height: 420px;
+}
+.v3d {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 38%, #fff 0, #ecebe7 62%, #dcdad4 100%);
+  overflow: hidden;
+}
+.v3d[hidden] {
+  display: none;
+}
+.v3d canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.v3d canvas:active {
+  cursor: grabbing;
+}
+.v3d::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 39px, rgba(184, 146, 58, 0.08) 39px 40px),
+    repeating-linear-gradient(90deg, transparent 0 39px, rgba(184, 146, 58, 0.08) 39px 40px);
+  pointer-events: none;
+}
+.v3hint {
+  position: absolute;
+  left: 50%;
+  bottom: 62px;
+  transform: translateX(-50%);
+  font: 500 11px Inter;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b6b6b;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 6px 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+.v3hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 0 12px;
+}
+.v3hud button,
+.mtabs button {
+  min-height: 40px;
+  padding: 0 14px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line);
+  font: 500 12px Inter;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.v3hud button[aria-pressed="true"],
+.mtabs button[aria-pressed="true"] {
+  background: #0a0a0a;
+  color: #fff;
+  border-color: #0a0a0a;
+}
+.mtabs {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  display: flex;
+  gap: 4px;
+  z-index: 3;
+}
+.v3msg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 24px;
+  color: #555;
+  font-size: 14px;
+}
+.deg {
+  position: absolute;
+  right: 14px;
+  top: 18px;
+  font: 500 12px Inter;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.b3d {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 2;
+  background: #0a0a0a;
+  color: #fff;
+  font: 600 10px Inter;
+  letter-spacing: 0.1em;
+  padding: 5px 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.b3d::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spin 1.6s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.qv .gal img {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  object-fit: cover;
+  object-position: 50% 20%;
+  height: 100%;
+  width: 100%;
+}
+.qv .info {
+  padding: 28px 26px 28px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.qv h3 {
+  font:
+    500 28px/1.1 "Bodoni Moda",
+    serif;
+  margin: 0;
+}
+.sizes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.sizes button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
+.sizes button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+.bagrow {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.bagrow img {
+  width: 72px;
+  height: 96px;
+  object-fit: cover;
+}
+@media (max-width: 760px) {
+  .qv .panel {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: auto;
+  }
+  .qv .gal,
+  .media {
+    height: 58vh;
+    min-height: 0;
+  }
+  .qv .info {
+    padding: 0 20px 28px;
+  }
+}
