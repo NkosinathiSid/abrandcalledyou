@@ -556,8 +556,10 @@ function build(cfg){
 function shadowPlane(y){const T=THREE,c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),gr=x.createRadialGradient(64,64,4,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.35)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);const m=new T.Mesh(new T.PlaneGeometry(.9,.9),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=y;return m}
 async function start3d(){
   const box=$('#v3d'),cv=$('#v3c');
+  if(!window.THREE)box.insertAdjacentHTML('beforeend','<div class="v3msg v3load">Loading 3D view…</div>');
   try{await loadThree();if(!V.animal){V.animal=new Image();V.animal.src='img/tex-animal.jpg';await V.animal.decode().catch(()=>{})}}
   catch(e){box.insertAdjacentHTML('beforeend','<div class="v3msg">The 3D view could not load. Check your connection and try again.</div>');return}
+  box.querySelectorAll('.v3load').forEach(n=>n.remove());
   const T=THREE;
   if(!V.r){try{V.r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){V.ok=false;box.insertAdjacentHTML('beforeend','<div class="v3msg">This device does not support the 3D view. The photos show every detail.</div>');return}
     V.r.outputEncoding=T.sRGBEncoding;V.r.toneMapping=T.ACESFilmicToneMapping;V.r.toneMappingExposure=1.05;V.r.setPixelRatio(Math.min(2,devicePixelRatio||1));
